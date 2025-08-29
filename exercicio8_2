@@ -1,0 +1,73 @@
+import java.util.Scanner;
+
+public class exercicio8_2 {
+
+	public static void main(String[] args) {
+		String[]nomeEmpreg=new String [100];
+		int codEmpreg;
+		int numPecas;
+		float [] salario= new float[100];
+		float somaSal=0;
+		byte contEmpreg=0;
+		byte x;
+		float media=0;
+		Scanner leia=new Scanner(System.in);
+
+		for(x=0;x<=100;x++) {
+			System.out.println("Digite o nome do empregador");
+			nomeEmpreg[x]=leia.next();
+			if(nomeEmpreg[x].equals("FIM")) {
+				break;
+			}
+			do {
+				System.out.println("Digite o código do operário: ");
+				codEmpreg=leia.nextInt();
+				if(codEmpreg<1||codEmpreg>999) {
+					System.out.println("CÓDIGO INVÁLIDO (ENTRE 1 E 999)");
+				}
+			} while(codEmpreg<1||codEmpreg>999);
+
+			do {
+				System.out.println("Digite o numero de peças");
+				numPecas=leia.nextInt();
+				if(numPecas<0) {
+					System.out.println("NUMERO DE PEÇAS INVÁLIDA (MAIOR QUE 0)");
+				}
+			} while(numPecas<0);
+
+			salario[x]=calcularSalario(numPecas);
+			somaSal=somaSal+salario[x];
+			contEmpreg++;
+
+
+
+		}
+		System.out.println("        RELATÓRIO      ");
+		System.out.println("NOME             SALARIO");
+		System.out.println("_________________________");
+
+		for(byte i=0;i<x;i++) {
+			System.out.println("" +nomeEmpreg[i] + "              " +salario[i]);
+
+		}
+		System.out.println("Total pago com salários: " +somaSal);
+		media= somaSal/contEmpreg;
+		System.out.println("Média salario: " +media);
+
+
+	}
+	public static float calcularSalario (int a) {
+		float salario;
+		if(a<200) {
+			salario=2*a;
+		}
+		else if(a<400) {
+			salario=(float) (2.3*a);
+		}
+		else {
+			salario=(float) (2.5*a);
+		}
+		return salario;
+	}
+
+}
